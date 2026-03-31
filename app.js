@@ -1,20 +1,4 @@
-/**
- * SignTalk - Arabic Sign Language Translation Application
- * Main JavaScript file for hand gesture recognition and speech synthesis
- * 
- * This application uses TensorFlow.js and HandPose model to:
- * 1. Capture video from webcam
- * 2. Detect hand landmarks and gestures
- * 3. Translate gestures to Arabic text
- * 4. Convert text to speech
- * 5. Provide user interface controls
- * 
- * @author SignTalk Team
- * @version 1.0.0
- * @license MIT
- */
-
-// ========== DOM ELEMENTS ==========
+// DOM Elements
 const video = document.getElementById('video');
 const canvas = document.getElementById('canvas');
 const ctx = canvas.getContext('2d');
@@ -23,8 +7,6 @@ const speakButton = document.getElementById('speak-text');
 const copyButton = document.getElementById('copy-text');
 const clearButton = document.getElementById('clear-text');
 const cameraToggleButton = document.getElementById('camera-toggle');
-
-// ========== GLOBAL VARIABLES ==========
 
 // Camera control variables
 let stream = null;
@@ -38,17 +20,7 @@ let recognition;
 let lastSpokenWord = '';
 let isSpeaking = false;
 
-/**
- * Mapping of gesture identifiers to Arabic translations
- * Each gesture corresponds to a specific hand sign that the AI model can recognize
- * 
- * Supported gestures:
- * - hello: Open hand with slight wave motion
- * - thanks: Thumb touching middle finger
- * - yes: OK sign (thumb and index finger touching)
- * - no: Only index finger extended
- * - help: Thumb and pinky extended, others closed
- */
+// Gesture to Arabic word mapping
 const GESTURES = {
     'hello': 'مرحباً',
     'thanks': 'شكراً',
@@ -57,11 +29,7 @@ const GESTURES = {
     'help': 'مساعدة'
 };
 
-/**
- * Initialize mobile menu toggle functionality
- * Sets up event listeners for hamburger menu in responsive design
- * Handles menu opening/closing and link clicks
- */
+// Mobile menu toggle
 function setupMobileMenu() {
     const menuToggle = document.querySelector('.menu-toggle');
     const navLinks = document.querySelector('.nav-links');
@@ -80,11 +48,7 @@ function setupMobileMenu() {
     });
 }
 
-/**
- * Setup smooth scrolling for anchor links
- * Provides smooth navigation when clicking on internal page links
- * Adjusts scroll position to account for fixed header height
- */
+// Smooth scrolling for anchor links
 function setupSmoothScrolling() {
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         anchor.addEventListener('click', function (e) {
@@ -100,14 +64,7 @@ function setupSmoothScrolling() {
     });
 }
 
-/**
- * Main application initialization function
- * Sets up all necessary components and starts the application
- * Handles any initialization errors gracefully
- * 
- * @async
- * @throws {Error} If critical components fail to initialize
- */
+// Initialize the application
 async function init() {
     try {
         setupMobileMenu();
@@ -122,14 +79,7 @@ async function init() {
     }
 }
 
-/**
- * Setup camera access and configuration
- * Requests webcam permissions and configures video stream
- * 
- * @async
- * @returns {Promise<MediaStream>} The video stream from the webcam
- * @throws {Error} If camera access is denied or unavailable
- */
+// Set up the camera
 async function setupCamera() {
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
         throw new Error('Browser API navigator.mediaDevices.getUserMedia not available');
@@ -154,13 +104,7 @@ async function setupCamera() {
     });
 }
 
-/**
- * Toggle camera on/off functionality
- * Handles both starting and stopping the camera stream
- * Manages UI updates and error handling
- * 
- * @async
- */
+// Toggle camera on/off
 async function toggleCamera() {
     if (isCameraOn) {
         // Turn off camera
@@ -206,11 +150,7 @@ async function toggleCamera() {
     }
 }
 
-/**
- * Update camera UI elements based on camera state
- * Shows/hides appropriate elements and updates button text
- * Manages canvas display and placeholder image visibility
- */
+// Update camera UI based on state
 function updateCameraUI() {
     const placeholderImage = document.getElementById('placeholder-image');
     
@@ -235,14 +175,7 @@ function updateCameraUI() {
     }
 }
 
-/**
- * Load the TensorFlow.js HandPose model
- * Downloads and initializes the hand detection model
- * Required for gesture recognition functionality
- * 
- * @async
- * @throws {Error} If model fails to load
- */
+// Load the HandPose model
 async function loadHandpose() {
     try {
         const model = await handpose.load();
@@ -254,13 +187,7 @@ async function loadHandpose() {
     }
 }
 
-/**
- * Setup speech recognition for voice input
- * Configures Web Speech Recognition API for Arabic language
- * Handles recognition results and errors
- * 
- * Note: This feature is currently not fully implemented
- */
+// Set up speech recognition
 function setupSpeechRecognition() {
     const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
     
@@ -292,13 +219,7 @@ function setupSpeechRecognition() {
     };
 }
 
-/**
- * Main hand detection and gesture recognition loop
- * Continuously analyzes video frames to detect hands and recognize gestures
- * Updates canvas with hand landmark visualization
- * 
- * @async
- */
+// Detect hands and gestures
 async function detectHands() {
     if (!window.handposeModel || !isCameraOn) return;
 
@@ -329,13 +250,7 @@ async function detectHands() {
     }
 }
 
-/**
- * Draw hand landmarks and connections on canvas
- * Creates visual representation of detected hand points
- * Applies professional styling with gradients and glow effects
- * 
- * @param {Array<Array<number>>} landmarks - Array of 21 hand landmark coordinates
- */
+// Draw hand landmarks on canvas
 function drawHandLandmarks(landmarks) {
     // Since video is hidden, we draw directly on canvas coordinates
     // Scale to fit the canvas display area
@@ -424,13 +339,7 @@ function drawHandLandmarks(landmarks) {
     }
 }
 
-/**
- * Helper function to draw a line between two points
- * Used for connecting hand landmarks to show hand structure
- * 
- * @param {Array<number>} start - Starting point coordinates [x, y]
- * @param {Array<number>} end - Ending point coordinates [x, y]
- */
+// Helper function to draw a line between two points
 function drawLine(start, end) {
     ctx.beginPath();
     ctx.moveTo(start[0], start[1]);
@@ -444,14 +353,7 @@ function drawLine(start, end) {
     ctx.shadowBlur = 0;
 }
 
-/**
- * Detect specific hand gestures based on landmark positions
- * Analyzes finger positions and relative distances to identify gestures
- * Implements basic gesture recognition algorithms
- * 
- * @param {Array<Array<number>>} landmarks - Array of 21 hand landmark coordinates
- * @returns {string|null} The detected gesture identifier or null if no gesture detected
- */
+// Detect different hand gestures based on finger positions
 function detectGesture(landmarks) {
     if (!landmarks || landmarks.length < 21) return null; // Need at least 21 landmarks for a complete hand
     
@@ -527,13 +429,7 @@ function detectGesture(landmarks) {
     return null;
 }
 
-/**
- * Check if hand is in open position (all fingers extended)
- * Helper function used in gesture recognition
- * 
- * @param {Array<Array<number>>} landmarks - Array of 21 hand landmark coordinates
- * @returns {boolean} True if hand is open, false otherwise
- */
+// Check if hand is open (simplified example)
 function checkIfHandOpen(landmarks) {
     if (!landmarks || landmarks.length < 21) return false;
     
@@ -561,13 +457,7 @@ function checkIfHandOpen(landmarks) {
     return extendedFingers >= 4; // At least 4 fingers extended
 }
 
-/**
- * Update the detected word display and trigger speech synthesis
- * Updates UI with translated text and immediately speaks the result
- * Prevents duplicate speech for the same word
- * 
- * @param {string} gesture - The detected gesture identifier
- */
+// Update the detected word display and speak it immediately
 function updateDetectedWord(gesture) {
     if (GESTURES[gesture]) {
         const word = GESTURES[gesture];
@@ -607,12 +497,7 @@ function updateDetectedWord(gesture) {
     }
 }
 
-/**
- * Speak the detected word using text-to-speech
- * Creates and configures speech synthesis utterance
- * 
- * Note: This function is currently redundant as speech is handled in updateDetectedWord
- */
+// Speak the detected word
 function speakWord() {
     const word = speakButton.dataset.word;
     if (!word) return;
@@ -624,12 +509,7 @@ function speakWord() {
     synth.speak(utterance);
 }
 
-/**
- * Toggle voice recognition on/off
- * Starts or stops speech recognition for voice input
- * 
- * Note: This feature is currently not fully implemented in the UI
- */
+// Start/stop voice recognition
 function toggleVoiceRecognition() {
     if (recognition) {
         if (startListeningButton.classList.contains('listening')) {
@@ -643,12 +523,7 @@ function toggleVoiceRecognition() {
     }
 }
 
-/**
- * Display error message to the user
- * Creates temporary error notification that auto-dismisses after 5 seconds
- * 
- * @param {string} message - The error message to display
- */
+// Show error message
 function showError(message) {
     const errorElement = document.createElement('div');
     errorElement.className = 'error';
@@ -664,10 +539,7 @@ function showError(message) {
     }, 5000);
 }
 
-/**
- * Setup all event listeners for the application
- * Initializes button clicks, window resize handlers, and other UI interactions
- */
+// Set up event listeners
 function setupEventListeners() {
     // Camera toggle button
     if (cameraToggleButton) {
@@ -708,11 +580,7 @@ function setupEventListeners() {
     });
 }
 
-/**
- * Application entry point - initializes when DOM is fully loaded
- * Sets up event listeners, initializes canvas, and starts the main application
- * Handles any initialization errors gracefully
- */
+// Initialize the app when the page loads
 document.addEventListener('DOMContentLoaded', function() {
     // Set up event listeners first
     setupEventListeners();
