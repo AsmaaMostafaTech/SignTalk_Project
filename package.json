@@ -1,0 +1,69 @@
+{
+  "name": "signtalk",
+  "version": "1.0.0",
+  "description": "SignTalk - Arabic Sign Language Translation Application using AI and Computer Vision",
+  "main": "index.html",
+  "scripts": {
+    "start": "serve -s . -l 8000",
+    "dev": "serve -s . -l 8000 -o",
+    "build": "echo 'No build process needed for static site'",
+    "lint": "eslint *.js",
+    "format": "prettier --write *.js *.html *.css",
+    "test": "echo 'No tests specified yet'"
+  },
+  "keywords": [
+    "sign-language",
+    "arabic",
+    "translation",
+    "ai",
+    "machine-learning",
+    "tensorflow",
+    "handpose",
+    "computer-vision",
+    "speech-synthesis",
+    "accessibility",
+    "deaf",
+    "hard-of-hearing",
+    "assistive-technology"
+  ],
+  "author": {
+    "name": "Asmaa Mostafa",
+    "email": "asmaa@example.com",
+    "url": "https://github.com/AsmaaMostafaTech"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/AsmaaMostafaTech/SignTalk_Project.git"
+  },
+  "bugs": {
+    "url": "https://github.com/AsmaaMostafaTech/SignTalk_Project/issues"
+  },
+  "homepage": "https://github.com/AsmaaMostafaTech/SignTalk_Project#readme",
+  "devDependencies": {
+    "serve": "^14.2.0",
+    "eslint": "^8.50.0",
+    "prettier": "^3.0.3"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "browserslist": [
+    "> 1%",
+    "last 2 versions",
+    "not dead",
+    "not ie <= 11"
+  ],
+  "files": [
+    "index.html",
+    "about.html",
+    "how-it-works.html",
+    "contact.html",
+    "style.css",
+    "app.js",
+    "signtalk.jpeg",
+    "favicon.ico",
+    "README.md",
+    "LICENSE"
+  ]
+}
