@@ -393,6 +393,25 @@
             }
             
             /* Responsive Adjustments */
+            /* Tablets and phones: stack the intro and the camera instead of overflowing the screen */
+            @media (max-width: 992px) {
+                .hero-section > div:has(> .hero-content) {
+                    flex-direction: column !important;
+                    align-items: center !important;
+                    padding: 20px 0 !important;
+                }
+                .hero-content,
+                .panel {
+                    flex: none !important;
+                    width: 100% !important;
+                    min-width: 0 !important;
+                    max-width: 640px !important;
+                }
+                .panel {
+                    position: relative !important;
+                    top: 0 !important;
+                }
+            }
             @media (max-width: 768px) {
                 .hero-section {
                     padding: 28px 14px !important;
